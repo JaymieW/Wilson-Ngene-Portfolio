@@ -176,15 +176,16 @@
 
                 <!-- Right Side: Contact Form -->
                 <div class="contact-right">
-                    <form action="#" method="POST">
+                    <!-- Contact Form: data submission functionality in my google sheet -->
+                    <form action="https://script.google.com/macros/s/AKfycbwX1D70Cw0Kb2kAkBVE94gshe7d35Fy3oWLT13nE_s9_FGsU7-h-6jzmbwlNiwOEmHQ7A/exec" method="POST">
                          <!-- Full Name Input Field: Uses placeholder so guide text disappears when typing -->
-                        <input type="text" name="Name" placeholder="Your name" required>
+                        <input type="text" name="name" placeholder="Your name" required>
                         <!-- Email Address Input Field: Validates email format automatically -->
-                        <input type="email" name="Email" placeholder="Your email address" required>
+                        <input type="email" name="email" placeholder="Your email address" required>
                         <!-- Subject Line / Message Title Input Field -->
-                        <input type="text" name="Subject" placeholder="Subject / Message title" required>
+                        <input type="text" name="subject" placeholder="Subject / Message title" required>
                         <!-- Multi-line Message Textarea Box -->
-                        <textarea name="Message" rows="5" placeholder="Your message ..." required></textarea>
+                        <textarea name="message" rows="5" placeholder="Your message ..." required></textarea>
                 <!-- Verification / Captcha Placeholder Box -->
                 <div class="captcha-box">
                     <input type="checkbox" id="human">
@@ -246,7 +247,54 @@
         document.getElementById(tabname).classList.add("active-tab");
     }
 </script>
+ <!-- ========================================================================== -->
+    <!--  This JAVA script controls the interactive SUBMIT BUTTON in my page.
+Intercepting the Send button (e.preventDefault()): Normally, HTML forms reload the page or open a 
+new browser tab when submitted. This line tells the browser: "Stop, don't leave this page. Let JavaScript handle this."
 
+User Feedback (Sending...): To avoid users clicking "Send" multiple times while waiting, 
+the code locks the button and updates the text to let them know the request is in progress.
+
+Background Delivery (fetch): The code gathers everything typed into the form fields and 
+sends it to Google Apps Script behind the scenes without refreshing the page.
+
+Handling the Result: Once Google Apps Script responds, the helper function (showStatus) 
+turns on the hidden text box below the form, turns the text green if it worked (or red if it failed), -->
+and clears out the input fields for the next message.
+<!-- ========================================================================== -->
+
+<script>
+const form = document.querySelector('form'); // Update selector if your form has an id, e.g. #contact-form
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault(); // Prevents the full page reload / redirect
+
+  const formData = new FormData(form);
+
+  try {
+    const response = await fetch(form.action, {
+      method: 'POST',
+      body: formData,
+    });
+
+    const data = await response.json();
+
+    if (data.result === 'success') {
+      alert('Message sent successfully!');
+      form.reset(); // Clear form fields
+    } else {
+      alert('Something went wrong. Please try again.');
+    }
+  } catch (error) {
+    console.error('Error!', error.message);
+    alert('Failed to send message.');
+  }
+});
+
+
+
+
+</script>
 
 
 </body>
