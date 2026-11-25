@@ -32,6 +32,26 @@ A clean, responsive, dark-themed personal portfolio showcasing my professional w
 3. **Services & Projects:** Breakdown of technical offerings and key deliverables.
 4. **Contact Form:** Direct communication form with focused input states.
 
+# Personal Portfolio
+
+Personal portfolio website showcasing projects, technical capabilities, and interactive demos.
+
+## Featured Project: Football Club Revenue Bar Chart Race
+
+Interactive visualization demo integrated into the portfolio, backed by a separately hosted Python/Flask service.
+
+- **Repository:** `https://github.com/JaymieW/football-club-revenue-race`
+- **Live Backend:** `https://football-club-revenue-race.onrender.com`
+
+### How the Demo Connects
+- The portfolio frontend calls the hosted Flask endpoint on Render and renders the generated animation in `#python-demo-output`[cite: 12].
+- Because the backend runs on a Render free instance, the first request after inactivity can take around 50 seconds to wake up[cite: 1].
+- Cross-origin requests are enabled on the backend so the portfolio domain can fetch the output directly.
+
+## Local Preview
+
+```powershell
+python -m http.server 8000
 ---
 
 ## 📁 Repository Structure
