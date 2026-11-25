@@ -340,7 +340,7 @@ nav ul li a:hover:after {
 
 /* Phone and email highlights */
 .contact-details span.highlight {
-    color: #d93838; /* Red text for numbers/email */
+    color: #3208ee; /* Was Red text for numbers/email - Changed to Blue */
     font-weight: 600;
 }
 
@@ -644,4 +644,14 @@ textarea:focus::placeholder {
   nav ul li {
     margin: 8px 0 !important;
   }
+
+
+/* The new polished  Ccontact details in the contact me container*/
+.contact-details a.highlight {
+    color: #3208ee;
+    font-weight: 600;
+    text-decoration: none;
+}
+.contact-details a.highlight:hover { text-decoration: underline; }
+
 }

@@ -16,7 +16,9 @@
                     <!--<li><a href="#">About</a></li> Commented this to load about ? ): -->
                     <li><a href="#about">About</a></li>
                     <li><a href="#">Services</a></li>
-                    <li><a href="#">Projects</a></li>
+                    <!-- CHANGE THIS LINE FROM href="#" TO href="#projects": -->
+                    <!-- <li><a href="#">Projects</a></li> -->
+                    <li><a href="#projects">Projects</a></li>
                     <!--<li><a href="#contact">Contact</a></li>  Commented this so that user is not navigated to contact section on initial load-->
                     <li><a href="#contact">Contact</a></li>
                 </ul>
@@ -27,31 +29,36 @@
                 <div class="header-text">
                     <span class="hero-kicker">WELCOME TO MY PORTFOLIO</span>
                     <h1>Hi, I am <span>Wilson Ngene</span></h1>
-                    <h2 class="hero-subtitle">System Architect & Systems Analyst</h2>
+                    <h2 class="hero-subtitle">Systems Lead & ERP Systems Analyst</h2>
 
                     <!-- Inserted Clean domain badges (SKILLS) -->
-                    <div class="domain-pills">
-                        <span>Enterprise System Design</span>
-                        <span>Digital Transformation</span>
-                        <span>API Integration</span>
-                        <span>Data Lead</span>
-                        <span>Certified Scrum Master</span>
-                    </div> 
-                    
+                     <!-- Domain badges (SKILLS) -->
+                <div class="domain-pills">
+                    <span>ERP Systems</span>
+                    <span>API & System Integration</span>
+                    <span>Data & Reporting</span>
+                    <span>Master Data Management</span>
+                    <span>Business Analysis</span>
+                </div>
                     <p class="hero-description"> <!-- Hero Description - Might depend on roles I apply? e.g Digital Transformation Specialist -->
-                        I am a system architect, data lead and a certified scrum master with over 10 years of experience: Designing, scaling and integrating complex ERP data, RESTful APIs, and financial management systems.
-                        I turn complex business problems into smooth digital tools by connecting big-picture strategy with hands-on development.
+                        Systems Lead with 10+ years in software development, support and data integration, working with teams across the globe. 
                     </p>
 
                     <!-- My Tech Badges -->
-                    <div class="tech-pills">
-                        <span class="pill">Unit4 ERP</span>
-                        <span class="pill">Python</span>
-                        <span class="pill">SQL & T-SQL</span>
-                        <span class="pill">REST APIs</span>
-                        <span class="pill">Power BI</span>
-                        <span class="pill">Scrum Master</span>
-                    </div>
+                    <!-- My Tech Badges -->
+                <div class="tech-pills">
+                    <span class="pill">Unit4 / Agresso ERP</span>
+                    <span class="pill">SQL & T-SQL</span>
+                    <span class="pill">REST APIs</span>
+                    <span class="pill">ETL</span>
+                    <span class="pill">Power BI</span>
+                    <span class="pill">Python, Django, Flask</span>
+                    <span class="pill">C#, ASP.NET</span>
+                    <span class="pill">JavaScript, HTML/CSS</span>
+                    <span class="pill">Git & GitHub</span>
+                    <span class="pill">JIRA & Freshservice</span>
+                    <span class="pill">Scrum Master</span>
+                </div>
 
                     <!-- CTA Buttons - clickable graphic promptfor an immediate action-->
                     <div class="hero-btns">
@@ -61,7 +68,7 @@
                         <a href="https://www.linkedin.com/in/wilson-n-2a9b6689/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
                             <i class="fab fa-linkedin"></i> LinkedIn
                         </a>
-                        <a href="images/Waroko_Wilson_Ngene_CV.pdf" class="btn btn-secondary" download>Download CV</a>
+                        <a href="images/Wilson_Ngene_Waroko_CV.pdf" class="btn btn-secondary" download>Download CV</a>
                     </div>
                 </div>
 
@@ -71,7 +78,7 @@
 
             </div> <!-- End of header-row -->
         <!-- ==========================================================================
-        ABOUT MENU - caused me chaos! :)
+        ABOUT MENU -  :)
         ========================================================================== -->
         <div id="about">
             <div class="container">
@@ -86,7 +93,7 @@
             <div class="about-col-2">
                 <h1 class="sub-title">About Me</h1>
                 <p class="about-text">
-                    I am a Systems and Data Infrastructure Specialist with over a decade of experience designing, scaling, and managing enterprise data architectures across international scientific research institutes (SKAO) and global non-governmental organizations. My core expertise sits at the intersection of database architecture, API integration, financial management systems (Unit4 ERP), and data governance (UK GDPR).
+                    I'm a Certified Scrum Master and Systems Lead with over ten years in software development, support and data integration. My work covers database architecture, enterprise system development, RESTful API design, ETL, and relational and non-relational databases. I have worked in agile teams across the globe, most recently at SKAO in the UK and before that at the Norwegian Refugee Council and Save the Children, delivering systems that are scalable and reliable, with data handled in line with GDPR.
                 </p>
 
                 <!-- Interactive Tab Titles -->
@@ -102,10 +109,10 @@
                 <div class="tab-contents active-tab" id="skills">
                     <ul>
 
-                        <li><span>Enterprise System Architecture</span><br>Enterprise ERP (Unit4/AGRESSO) development, RESTful API Integration, Digital Transformation, Solution Architecture</li>
-                        <li><span>Data Engineering & Analytics</span><br>T-SQL & SQL Server Architecture, ETL Pipelines, Master Data Management, Power BI Reporting</li>
-                        <li><span>Agile Leadership & Delivery</span><br>Certified Scrum Master (CSM), Technical Project Management, UAT Scripting, Stakeholder Alignment</li>
-                        <li><span>Software Engineering & Cloud</span><br>Python, C# / .NET, Docker Containerization, CI/CD & Microservices Architecture</li>
+                        <li><span>ERP Systems</span><br>Unit4/Agresso development and workflow customization, REST API integration, role-based access control</li>
+                        <li><span>Data and Reporting</span><br>T-SQL and SQL Server (including replication), ETL, master data management, Power BI</li>
+                        <li><span>Agile Leadership & Delivery</span><br>Certified Scrum Master (CSM), Technical Project Management, UAT testing, Stakeholder Management</li>
+                        <li><span>Software Development</span><br>Python (Django, Flask), C#/ASP.NET, REST APIs and Swagger, Git and GitHub</li>
                     </ul>
                 </div>
 
@@ -114,15 +121,20 @@
                     <ul>
                         <li>
                             <span>Unit4 ERP Developer | Square Kilometre Array Observatory (SKAO)</span><br>
-                            Engineered enterprise data architectures, API integrations, and Unit4 ERP system workflows for global scientific research operations.
+                            Built Python and REST API integrations between Unit4, HR Cascade and Proactis, customized Unit4 workflows, and supported users after go-live.
                         </li>
-                        <li>
-                            <span>Financial Management System Administrator | Save the Children International</span><br>
-                            Managed financial and operational database architectures across international non-governmental infrastructure.
-                        </li>
+                       
                         <li>
                             <span>Regional Systems Coordinator East and Southern Africa | Norwegian Refugee Council (NRC)</span><br>
-                            Led data governance, system analysis, and database maintenance across global humanitarian platforms.
+                            Ran Unit4 for East and Southern Africa: customization, access control, user guides and SOPs, third-line support, and Power BI reporting.
+                        </li>
+                         <li>
+                            <span>Financial Management System Administrator | Save the Children International</span><br>
+                            Administered Agresso: requirements and testing in Scrum sprints, releases, master data, and tier 3 and 4 support for global users.
+                        </li>
+                        <li>
+                            <span>Software Developer (Influenza Program) | CDC - KEMRI</span><br>
+                            Built influenza surveillance data capture in C# and SQL Server, and produced weekly reporting feeds to WHO.
                         </li>
                     </ul>
                 </div>
@@ -131,11 +143,13 @@
                 <div class="tab-contents" id="education">
                     <ul>
                         <li><span>BSc ICT Management</span><br>Maseno University</li>
-                        <li><span>Certified Scrum Master (CSM)</span><br>Agile Delivery, Sprint Planning & Stakeholder Management</li>
-                        <li><span>Google Project Management Certificate</span><br>Agile Workflows, Risk Mitigation & Technical Delivery</li>
-                        <li><span>Transact-SQL Certification</span><br>Query Optimization, Stored Procedures & Database Architecture</li>
-                        <li><span>Career Boost with Power BI</span><br>ETL Workflows, Enterprise Dashboards & Financial Reporting</li>
-                        <li><span>IBM Introduction to Cloud Computing</span><br>Cloud Architecture, Microservices & Infrastructure Fundamentals</li>
+                        <li><span>Oracle Fusion Cloud Applications ERP Process Essentials - Oracle (2026)</span><br>Procure-to-pay, order-to-cash and record-to-report processes, implementation and process design, role-based access control</li>
+                        <li><span>Workday Financial Management for Business Users - Workday (2026)</span><br>Journal entries, accounts payable and accounts receivable transactions in Workday</li>
+                        <li><span>Google Project Management Certificate - Google (2025)</span><br>Agile Workflows, Risk Mitigation & Technical Delivery</li>
+                        <li><span>Career Boost with Power BI - Exodus Experts (2024)</span><br>ETL Workflows, Enterprise Dashboards & Financial Reporting</li>
+                        <li><span>Certified Scrum Master (CSM) - Scrum Alliance (2021)</span><br>Agile Delivery, Sprint Planning & Stakeholder Management</li>
+                        <li><span>DevOps Engineering - Save The Children International (2021)</span><br>Cloud Architecture, Microservices & Infrastructure Fundamentals</li>
+                        <li><span>Transact-SQL Certification - New Horizons (2012)</span><br>Query Optimization, Stored Procedures & SQL Database Architecture</li>
                     </ul>
                 </div>
 
@@ -146,6 +160,39 @@
 
         </div> <!-- End of container -->
     </div> <!-- End of header -->
+
+    <!-- ========================================================================== -->
+    <!--  PROJECTS SECTION                                                          -->
+    <!-- ========================================================================== -->
+    <div id="projects">
+        <div class="container">
+            <h1 class="sub-title">My Projects</h1>
+
+            <div class="projects-list">
+                <div class="project-card" id="club-race-project">
+                    <h2>Football Club Revenue Bar Chart Race</h2>
+                    <p>
+                        Python data visualization pipeline using Pandas, Matplotlib, and Pillow to
+                        interpolate multi-year club revenues and render animated bar chart races.
+                    </p>
+
+            <div class="hero-btns" style="margin-top: 15px;">
+                <button type="button" id="run-python-demo-btn" class="btn btn-primary">
+                    Try Live Python Demo
+               </button>
+                <a href="https://github.com/jaymiew/Wilson-Ngene-Portfolio" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                    View Python Script on GitHUb
+                </a>
+                <button type="button" id="stop-python-demo-btn" class="btn btn-secondary">
+                    Stop Visualization
+                </button>
+            </div>
+
+                    <div id="python-demo-output" style="margin-top: 20px;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
 
 
      <!-- ========================================================================== -->
@@ -160,17 +207,17 @@
                     <h1 class="sub-title">Contact Information</h1>
                     
                     <div class="contact-details">
-                        <!-- The span tag goes around the phone numbers -->
-                        <p><strong>Phone:</strong> <span class="highlight">0722 XXX XXX | 0723 XXX XXX | +44 734 XXX X XXX</span></p>
-                        <!-- The span tag goes around the email address -->
-                         <p><strong>Email:</strong> <span class="highlight">wngene77@gmail.com</span></p>
+                       <p><strong>Phone:</strong> <a class="highlight" href="tel:+254723617113">+254 723 617 113</a></p>
+                        <p><strong>Email:</strong> <a class="highlight" href="mailto:wngene77@gmail.com">wngene77@gmail.com</a></p>
+                        <p><strong>Location:</strong> Nairobi, Kenya</p>
+                        <p><strong>LinkedIn:</strong> <a class="highlight" href="https://www.linkedin.com/in/wilson-n-2a9b6689/" target="_blank" rel="noopener noreferrer">linkedin.com/in/wilson-n-2a9b6689</a></p>
                     </div>
 
                     <p class="contact-text">
                         Or you can send a quick message using the form below and I will get back to you as soon as possible.
                     </p>
                     <p class="contact-text">
-                        If you are a recruiter, hiring manager or project lead looking for new talent I am always open to having a chat about potential roles, enterprise system architecture or digital transformation opportunities. I look forward to connecting and exploring how we can work together.
+                        If you're a recruiter or hiring manager with a role in ERP, systems or data integration, I'd be glad to hear from you.
                     </p>
                 </div>
 
@@ -187,10 +234,10 @@
                         <!-- Multi-line Message Textarea Box -->
                         <textarea name="message" rows="5" placeholder="Your message ..." required></textarea>
                 <!-- Verification / Captcha Placeholder Box -->
-                <div class="captcha-box">
+                <!--<div class="captcha-box">
                     <input type="checkbox" id="human">
-                    <label for="human">Dev in Progress</label>
-                </div>
+                    <label for="human">Coming Soon</label>
+                </div> -->
 
                  <!-- Form Submit Button -->
                 <button type="submit" class="btn-submit">Submit Message</button>
@@ -260,7 +307,7 @@ sends it to Google Apps Script behind the scenes without refreshing the page.
 
 Handling the Result: Once Google Apps Script responds, the helper function (showStatus) 
 turns on the hidden text box below the form, turns the text green if it worked (or red if it failed), -->
-and clears out the input fields for the next message.
+<!--and clears out the input fields for the next message. -->
 <!-- ========================================================================== -->
 
 <script>
@@ -291,11 +338,73 @@ form.addEventListener('submit', async (e) => {
   }
 });
 
-
-
-
 </script>
+<!-- ========================================================================== -->
+<!--The Data visualization section below is a live demo of a Python-generated animated bar chart race. 
+It fetches the GIF from a Flask backend and displays it in the browser. 
+The user can start and stop the visualization using the provided buttons. -->
+<!-- ========================================================================== -->
+<script>
+  //const API_BASE = "http://127.0.0.1:5000"; // Replace with your deployed HTTPS Flask URL when hosted
 
+  const API_BASE = "https://football-club-revenue-race.onrender.com"; // Replaced with my hosting link on Render.com for the Flask backend
 
+  const runBtn = document.getElementById("run-python-demo-btn");
+  const stopBtn = document.getElementById("stop-python-demo-btn");
+  const output = document.getElementById("python-demo-output");
+
+  let activeController = null;
+  let currentGifUrl = null;
+
+  function clearVisualization(message = "") {
+    if (activeController) {
+      activeController.abort();
+      activeController = null;
+    }
+    if (currentGifUrl) {
+      URL.revokeObjectURL(currentGifUrl);
+      currentGifUrl = null;
+    }
+    output.innerHTML = message;
+  }
+
+  runBtn.addEventListener("click", async () => {
+    clearVisualization("<p style='color: #ababab;'>Running Python animation renderer...</p>");
+    activeController = new AbortController();
+
+    try {
+      const response = await fetch(`${API_BASE}/api/race-gif?fps=20`, {
+        signal: activeController.signal,
+      });
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+      }
+      const blob = await response.blob();
+      currentGifUrl = URL.createObjectURL(blob);
+      output.innerHTML = `
+        <img
+          src="${currentGifUrl}"
+          alt="Live Python generated football club revenue bar chart race"
+          style="max-width: 100%; border-radius: 10px; margin-top: 10px;"
+        />
+      `;
+    } catch (err) {
+      if (err.name === "AbortError") {
+        return;
+      }
+      output.innerHTML = `
+        <p style="color: #ff6b6b;">
+          Could not reach Python backend (${err.message}). Start your Flask server locally or use the Python Script button above.
+        </p>
+      `;
+    } finally {
+      activeController = null;
+    }
+  });
+
+  stopBtn.addEventListener("click", () => {
+    clearVisualization("<p style='color: #ababab;'>Visualization stopped.</p>");
+  });
+</script>
 </body>
 </html>
