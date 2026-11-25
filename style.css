@@ -654,4 +654,40 @@ textarea:focus::placeholder {
 }
 .contact-details a.highlight:hover { text-decoration: underline; }
 
+
+/* Added this to format the mobile view - Menus were displayed below the logo */
+@media only screen and (max-width: 768px) {
+  nav {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .logo {
+    width: 90px;
+    border-radius: 8px;
+  }
+
+  nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 16px;
+  }
+
+  nav ul li {
+    margin: 0;
+  }
+
+  .header-text h1 {
+    font-size: 2rem;
+    line-height: 1.2;
+  }
+}
+
+
+
+
+
+
 }
