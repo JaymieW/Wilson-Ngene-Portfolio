@@ -655,7 +655,7 @@ textarea:focus::placeholder {
 .contact-details a.highlight:hover { text-decoration: underline; }
 
 
-/* Added this to format the mobile view - Menus were displayed below the logo */
+/* Added this to format the mobile view - Menus were displayed below the logo - Removed! made the menus like a list below the logo and centered 
 @media only screen and (max-width: 768px) {
   nav {
     flex-direction: column;
@@ -682,8 +682,8 @@ textarea:focus::placeholder {
   .header-text h1 {
     font-size: 2rem;
     line-height: 1.2;
-  }
-}
+  } 
+} */
 
 
 
