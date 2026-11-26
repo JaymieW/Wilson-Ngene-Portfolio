@@ -216,40 +216,74 @@
 
         </div> <!-- End of container -->
     </div> <!-- End of services -->
-   
+
     <!-- ========================================================================== -->
-    <!--  PROJECTS SECTION                                                          -->
-    <!-- ========================================================================== -->
-    <div id="projects">
-        <div class="container">
-            <h1 class="sub-title">My Projects</h1>
+<!--  PROJECTS SECTION                                                          -->
+<!-- ========================================================================== -->
+<div id="projects">
+    <div class="container">
+        <h1 class="sub-title">My Projects</h1>
 
-            <div class="projects-list">
-                <div class="project-card" id="club-race-project">
-                    <h2>Football Club Revenue Bar Chart Race</h2>
-                    <p>
-                        Python data visualization pipeline using Pandas, Matplotlib, and Pillow to
-                        interpolate multi-year club revenues and render animated bar chart races.
-                    </p>
+        <div class="projects-list">
+            <div class="project-card" id="club-race-project">
+                <h2>Football Club Revenue Bar Chart Race</h2>
+                <p>
+                    Python data visualization pipeline using Pandas, Matplotlib, and Pillow to
+                    interpolate multi-year club revenues and render animated bar chart races.
+                </p>
 
-            <div class="hero-btns" style="margin-top: 15px;">
-                <button type="button" id="run-python-demo-btn" class="btn btn-primary">
-                    Try Live Python Demo
-               </button>
-                <a href="https://github.com/JaymieW/football-club-revenue-race/blob/main/datavisualizer.py" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-                    View Python Script on GitHUb
-                </a>
-                <button type="button" id="stop-python-demo-btn" class="btn btn-secondary">
-                    Stop Visualization
-                </button>
-            </div>
-
-                    <div id="python-demo-output" style="margin-top: 20px;"></div>
+                <div class="hero-btns" style="margin-top: 15px;">
+                    <button type="button" id="run-python-demo-btn" class="btn btn-primary">
+                        Try Live Python Demo
+                    </button>
+                    <a href="https://github.com/JaymieW/football-club-revenue-race/blob/main/datavisualizer.py" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                        View Python Script on GitHUb
+                    </a>
+                    <button type="button" id="stop-python-demo-btn" class="btn btn-secondary">
+                        Stop Visualization
+                    </button>
                 </div>
-            </div>
-        </div>
-    </div>
 
+                <div id="python-demo-output" style="margin-top: 20px;"></div>
+            </div>
+
+            <!-- =============== Weather Watch Project ================================== -->
+            <article id="weather-watch-project" class="project-card">
+                <h3>Weather Watch - Live Forecast & Rule - Based Alert Engine</h3>
+                <p class="hero-description" style="margin-bottom: 10px;">
+                    Python CLI (Command-Line Interface) monitor using <code>httpx</code>, Tenacity retries, configurable rain/wind thresholds, and state-backed alert cooldowns scheduled daily at 6:00 AM via Windows Task Scheduler (<code>--mode alert</code>), alongside a live interactive forecast checker below.
+                <div class="ww-controls">
+                    <input
+                        id="ww-city-input"
+                        class="ww-input"
+                        type="text"
+                        placeholder="Enter city (e.g., Nairobi, Busia, London)"
+                    />
+                    <button id="ww-search-btn" type="button" class="btn btn-primary">
+                        Check Weather
+                    </button>
+                    <button id="ww-geo-btn" type="button" class="btn btn-secondary">
+                        Use My Location
+                    </button>
+                </div>
+
+                <div id="ww-status" class="ww-status"></div>
+
+                <div id="ww-result" class="ww-result" style="display: none;">
+                    <div id="ww-header" class="ww-header"></div>
+                    <div id="ww-summary" class="ww-summary"></div>
+                    <div id="ww-alerts" class="ww-alerts"></div>
+                </div>
+                <div class="ww-footer-link">
+                    <a href="https://github.com/JaymieW/weather-watch/blob/main/README.md?plain=1" target="_blank" rel="noopener">
+                        View Python Source Code & Architecture →
+                    </a>
+                </div>
+            </article>
+        </div> <!-- closes .projects-list -->
+    </div> <!-- closes .container -->
+</div> <!-- closes #projects -->
+   
 
      <!-- ========================================================================== -->
     <!--  CONTACT SECTION  NEED TO BE ABLE TO STORE THE MESSAGES SENT???                     -->
@@ -462,5 +496,128 @@ The user can start and stop the visualization using the provided buttons. -->
     clearVisualization("<p style='color: #ababab;'>Visualization stopped.</p>");
   });
 </script>
+
+ <!-- ===============Weather Watch Project - SCRIPT=========================================================== -->
+<script>
+  const RAIN_PROB_THRESHOLD = 60;
+  const WIND_GUST_THRESHOLD_KMH = 40.0;
+
+  const statusEl = document.getElementById("ww-status");
+  const resultEl = document.getElementById("ww-result");
+  const headerEl = document.getElementById("ww-header");
+  const summaryEl = document.getElementById("ww-summary");
+  const alertsEl = document.getElementById("ww-alerts");
+
+  async function fetchWithTimeout(url, timeoutMs = 8000) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      const res = await fetch(url, { signal: controller.signal });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return await res.json();
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  function evaluateRules(data) {
+    const alerts = [];
+    const current = data.current || {};
+    const hourly = data.hourly || {};
+
+    const rainNow = (current.rain || 0) + (current.showers || 0);
+    const gustNow = current.wind_gusts_10m || 0;
+    const probs = (hourly.precipitation_probability || []).filter((p) => p !== null);
+    const maxProb = probs.length ? Math.max(...probs) : 0;
+
+    if (rainNow > 0) {
+      alerts.push(`Rain/showers active right now (${rainNow.toFixed(1)} mm).`);
+    }
+    if (maxProb >= RAIN_PROB_THRESHOLD) {
+      alerts.push(`High rain chance today: up to ${maxProb}% probability.`);
+    }
+    if (gustNow >= WIND_GUST_THRESHOLD_KMH) {
+      alerts.push(`Strong wind gusts now: ${gustNow.toFixed(1)} km/h.`);
+    }
+    return alerts;
+  }
+
+  async function loadWeather(lat, lon, label) {
+    statusEl.textContent = "Fetching live forecast...";
+    resultEl.style.display = "none";
+
+    try {
+      const url =
+        `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}` +
+        `&timezone=auto&forecast_days=1` +
+        `&current=temperature_2m,precipitation,rain,showers,wind_gusts_10m` +
+        `&hourly=temperature_2m,precipitation_probability`;
+
+      const data = await fetchWithTimeout(url);
+      const current = data.current;
+      const temps = (data.hourly.temperature_2m || []).filter((t) => t !== null);
+      const minT = Math.min(...temps).toFixed(1);
+      const maxT = Math.max(...temps).toFixed(1);
+      const alerts = evaluateRules(data);
+
+      headerEl.textContent = `${label} — ${current.temperature_2m}°C right now`;
+      summaryEl.textContent = `Today's range: ${minT}°C to ${maxT}°C · Wind gusts: ${current.wind_gusts_10m} km/h`;
+
+      alertsEl.innerHTML = "";
+      if (alerts.length) {
+        alerts.forEach((msg) => {
+          const badge = document.createElement("div");
+          badge.style.cssText = "padding: 0.45rem 0.65rem; border-radius: 6px; background: #fff8c5; border: 1px solid #d4a72c; color: #4d2d00; font-size: 0.9rem;";
+          badge.textContent = `Alert Triggered: ${msg}`;
+          alertsEl.appendChild(badge);
+        });
+      } else {
+        const ok = document.createElement("div");
+        ok.style.cssText = "padding: 0.45rem 0.65rem; border-radius: 6px; background: #dafbe1; border: 1px solid #4ac26b; color: #116329; font-size: 0.9rem;";
+        ok.textContent = "All clear — no weather alert thresholds exceeded.";
+        alertsEl.appendChild(ok);
+      }
+
+      statusEl.textContent = "";
+      resultEl.style.display = "block";
+    } catch (err) {
+      statusEl.textContent = `Could not load weather (${err.message}). Please try again.`;
+    }
+  }
+
+  document.getElementById("ww-search-btn").addEventListener("click", async () => {
+    const query = document.getElementById("ww-city-input").value.trim();
+    if (!query) return;
+    statusEl.textContent = `Searching for "${query}"...`;
+    try {
+      const geoUrl = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(query)}&count=1&language=en&format=json`;
+      const geo = await fetchWithTimeout(geoUrl);
+      if (!geo.results || !geo.results.length) {
+        statusEl.textContent = `No matching location found for "${query}".`;
+        return;
+      }
+      const place = geo.results[0];
+      const label = [place.name, place.country].filter(Boolean).join(", ");
+      await loadWeather(place.latitude, place.longitude, label);
+    } catch (err) {
+      statusEl.textContent = `Location lookup failed (${err.message}).`;
+    }
+  });
+
+  document.getElementById("ww-geo-btn").addEventListener("click", () => {
+    if (!navigator.geolocation) {
+      statusEl.textContent = "Geolocation is not supported by your browser.";
+      return;
+    }
+    statusEl.textContent = "Requesting your location...";
+    navigator.geolocation.getCurrentPosition(
+      (pos) => loadWeather(pos.coords.latitude.toFixed(4), pos.coords.longitude.toFixed(4), "Your Location"),
+      () => { statusEl.textContent = "Location permission denied. Enter a city name instead."; }
+    );
+  });
+</script>
+
+ <!-- ========================================================================== -->
+
 </body>
 </html>

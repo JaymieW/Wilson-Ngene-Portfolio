@@ -12,7 +12,7 @@ html {
    ========================================================================== */
 
 /* Resets margin, padding, and box-sizing across all browsers for consistent sizing */
-* {
+*{
     margin: 0;
     padding: 0;
     font-family: 'Poppins', sans-serif;
@@ -759,4 +759,140 @@ textarea:focus::placeholder {
     color: #ababab;       /* quiet grey instead of bright blue */
     font-size: 0.85rem;
     font-weight: 400;
+}
+/* ==========================================================================
+   WEATHER WATCH CARD
+   Where it goes: at the bottom of style.css, after the closing brace of the mobile block.
+   It reuses your existing .project-card, .btn, .btn-primary and .btn-secondary styles.
+   ========================================================================== */
+/* Keep project cards stacked cleanly with consistent spacing */
+#projects .project-card + .project-card {
+  margin-top: 24px;
+}
+
+/* Weather Watch controls & dark result panel */
+.ww-controls {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 18px 0 12px;
+}
+
+.ww-input {
+  flex: 1;
+  min-width: 200px;
+  padding: 10px 14px;
+  border-radius: 6px;
+  border: 1px solid #333;
+  background: #141414;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+
+.ww-input:focus {
+  outline: none;
+  border-color: #0ea5e9;
+}
+
+.ww-status {
+  font-size: 0.9rem;
+  color: #ababab;
+  margin-bottom: 10px;
+}
+
+.ww-result {
+  padding: 16px;
+  border-radius: 8px;
+  background: #141414;
+  border: 1px solid #262626;
+}
+
+.ww-header {
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: #ffffff;
+  margin-bottom: 4px;
+}
+
+.ww-summary {
+  color: #cccccc;
+  font-size: 0.95rem;
+  margin-bottom: 12px;
+}
+
+.ww-alerts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ww-alert-warn {
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: rgba(212, 167, 44, 0.14);
+  border: 1px solid rgba(212, 167, 44, 0.5);
+  color: #f7dc88;
+  font-size: 0.9rem;
+}
+
+.ww-alert-ok {
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: rgba(14, 165, 233, 0.12);
+  border: 1px solid rgba(14, 165, 233, 0.45);
+  color: #7dd3fc;
+  font-size: 0.9rem;
+}
+
+.ww-footer-link {
+  margin-top: 16px;
+  font-size: 0.95rem;
+}
+
+.ww-footer-link a {
+  color: #0ea5e9;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.ww-footer-link a:hover {
+  text-decoration: underline;
+}
+/* ==========================================================================
+   weather watch project card: added a thin border and rounded corners to the card, and added some padding inside the card so the text doesn't touch the edges.
+   ========================================================================== */
+/* Fix global reset at top of CSS */
+* {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    box-sizing: border-box;
+}
+
+/* Keep Weather Watch controls tidy inside .project-card */
+.ww-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 18px 0 12px;
+    min-width: 0;
+}
+
+.ww-input {
+    flex: 1 1 220px;
+    min-width: 0;
+    padding: 10px 14px;
+    border-radius: 6px;
+    border: 1px solid #333;
+    background: #141414;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.95rem;
+}
+
+.ww-controls .btn {
+    flex: 0 0 auto;
+    white-space: nowrap;
 }
