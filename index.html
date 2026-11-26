@@ -13,18 +13,14 @@
             <nav>
                 <img src="images/MyLogo.png" class="logo" alt="Logo">
                 <ul>
-                    <li><a href="#">Home</a></li>
-                    <!--<li><a href="#">About</a></li> Commented this to load about ? ): -->
+                    <li><a href="#header">Home</a></li>
                     <li><a href="#about">About</a></li>
-                    <li><a href="#">Services</a></li>
-                    <!-- CHANGE THIS LINE FROM href="#" TO href="#projects": -->
-                    <!-- <li><a href="#">Projects</a></li> -->
+                    <li><a href="#services">Services</a></li>
                     <li><a href="#projects">Projects</a></li>
-                    <!--<li><a href="#contact">Contact</a></li>  Commented this so that user is not navigated to contact section on initial load-->
                     <li><a href="#contact">Contact</a></li>
                 </ul>
             </nav>
-
+        
             <div class="header-row">
                 
                 <div class="header-text">
@@ -62,8 +58,7 @@
                 </div>
 
                     <!-- CTA Buttons - clickable graphic promptfor an immediate action-->
-                    <div class="hero-btns">
-                        
+                    <div class="hero-btns"> 
                         <a href="#contact" class="btn btn-primary">Let's Connect</a>
                         <!-- LinkedIn CTA Link -->
                         <a href="https://www.linkedin.com/in/wilson-n-2a9b6689/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
@@ -71,10 +66,6 @@
                         </a>
                         <a href="images/Wilson_Ngene_Waroko_CV.pdf" class="btn btn-secondary" download>Download CV</a>
                     </div>
-                </div>
-
-                <div class="header-img">
-                    <img src="images/usernoname.png" alt="Wilson Ngene Profile Picture">
                 </div>
 
             </div> <!-- End of header-row -->
@@ -99,11 +90,11 @@
 
                 <!-- Interactive Tab Titles -->
                 <div class="tab-titles">
-                    <p class="tab-links active-link" onclick="opentab('skills')">Main Competencies</p>
-                    <!--<p class="tab-links" onclick="opentab('experience')">Core Pillars</p> -->
-                    <!-- Changed 'Core Pillars' to 'Experience' -->
                     <p class="tab-links" onclick="opentab('experience')">Experience</p>
                     <p class="tab-links" onclick="opentab('education')">Certifications & Education</p>
+                     <p class="tab-links active-link" onclick="opentab('skills')">Main Competencies</p>
+                    <!--<p class="tab-links" onclick="opentab('experience')">Core Pillars</p> -->
+                    <!-- Changed 'Core Pillars' to 'Experience' -->
                 </div>
 
                 <!-- Tab 1: Skills Content -->
@@ -121,20 +112,21 @@
                 <div class="tab-contents" id="experience">
                     <ul>
                         <li>
-                            <span>Unit4 ERP Developer | Square Kilometre Array Observatory (SKAO)</span><br>
+                            <span>Unit4 ERP Developer | Square Kilometre Array Observatory (SKAO)
+                            <small>July 2025 - April 2026</small></span><br>
                             Built Python and REST API integrations between Unit4, HR Cascade and Proactis, customized Unit4 workflows, and supported users after go-live.
                         </li>
                        
                         <li>
-                            <span>Regional Systems Coordinator East and Southern Africa | Norwegian Refugee Council (NRC)</span><br>
+                            <span>Regional Systems Coordinator East and Southern Africa | Norwegian Refugee Council (NRC)<small>October 2023 - June 2025</small></span><br>
                             Ran Unit4 for East and Southern Africa: customization, access control, user guides and SOPs, third-line support, and Power BI reporting.
                         </li>
                          <li>
-                            <span>Financial Management System Administrator | Save the Children International</span><br>
+                            <span>Financial Management System Administrator | Save the Children International<small>December 2018 - September 2023</small></span><br>
                             Administered Agresso: requirements and testing in Scrum sprints, releases, master data, and tier 3 and 4 support for global users.
                         </li>
                         <li>
-                            <span>Software Developer (Influenza Program) | CDC - KEMRI</span><br>
+                            <span>Software Developer (Influenza Program) | CDC - KEMRI<small>August 2016 - November 2018</small></span><br>
                             Built influenza surveillance data capture in C# and SQL Server, and produced weekly reporting feeds to WHO.
                         </li>
                     </ul>
@@ -161,7 +153,70 @@
 
         </div> <!-- End of container -->
     </div> <!-- End of header -->
+<!-- ========================================================================== -->
+<!--  SERVICES SECTION                                                          -->
+<!-- ========================================================================== -->
+    <!-- SERVICES / CONSULTING SECTION
+         The id "services" is what the menu link <a href="#services"> jumps to. -->
+    <div id="services">
 
+        <!-- "container" is your existing class: same side margins as the rest of the page -->
+        <div class="container">
+
+            <!-- Heading: "sub-title" is your existing heading style -->
+            <h1 class="sub-title">Consulting Services</h1>
+
+            <!-- Intro line. Change the wording to sound like you, or delete it. -->
+            <p class="services-intro">
+                I help organizations that run Unit4/Agresso ERP, or that need their finance, HR, procurement and other systems to work together.
+            </p>
+
+            <!-- The grid holds all the cards. Layout is set in the CSS. -->
+            <div class="services-grid">
+
+                <!-- To add a service, copy one whole <div class="service-card"> ... </div> block
+                     and change the text. To remove one, delete the whole block. -->
+
+                <!-- Card 1: Unit4 / Agresso ERP -->
+                <div class="service-card">
+                    <h2>Unit4 / Agresso ERP Support, Development and Customization</h2>
+                    <p class="service-need"><strong>The need:</strong> the system doesn't fit how the team works, or support is stretched.</p>
+                    <p><strong>What I do:</strong> workflow customization and development, access control, master data, user guides and SOPs, and advanced (tier 3 and 4) support.</p>
+                    <p><strong>Where I've done it:</strong> Save the Children, NRC and SKAO.</p>
+                </div>
+
+                <!-- Card 2: System integration -->
+                <div class="service-card">
+                    <h2>System Integration</h2>
+                    <p class="service-need"><strong>The need:</strong> ERP, HR and procurement data sits in separate systems and gets re-typed.</p>
+                    <p><strong>What I do:</strong> Python and REST API integrations, tested through integration, regression and user acceptance testing.</p>
+                    <p><strong>Where I've done it:</strong> the HR Cascade and Proactis integrations at SKAO.</p>
+                </div>
+
+                <!-- Card 3: Data and reporting -->
+                <div class="service-card">
+                    <h2>Data and Reporting</h2>
+                    <p class="service-need"><strong>The need:</strong> finance data is hard to trust or hard to read.</p>
+                    <p><strong>What I do:</strong> SQL Server and T-SQL, ETL, master data management, Power BI dashboards.</p>
+                    <p><strong>Where I've done it:</strong> the NRC dashboards and Save the Children master data work.</p>
+                </div>
+
+                <!-- Card 4: Software development and automation -->
+                <div class="service-card">
+                    <h2>Software Development and Automation</h2>
+                    <p class="service-need"><strong>The need:</strong> a manual process, or a gap between systems that off-the-shelf tools don't cover.</p>
+                    <p><strong>What I do:</strong> Python scripts and data pipelines, C# and SQL Server applications, data capture tools and simple web tools.</p>
+                    <p><strong>Where I've done it:</strong> the influenza surveillance data capture system at CDC-KEMRI (C# and SQL Server), and my own football revenue chart project.</p>
+                </div>
+
+            </div> <!-- End of services-grid -->
+
+            <!-- Button: "btn btn-primary" are your existing button classes; the link jumps to the contact form -->
+            <a href="#contact" class="btn btn-primary services-cta">Discuss a project</a>
+
+        </div> <!-- End of container -->
+    </div> <!-- End of services -->
+   
     <!-- ========================================================================== -->
     <!--  PROJECTS SECTION                                                          -->
     <!-- ========================================================================== -->

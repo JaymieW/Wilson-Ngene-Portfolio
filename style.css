@@ -111,6 +111,7 @@ nav ul li a:hover:after {
 .header-text {
     flex: 1; /* Allows text block to expand smoothly to fill available space */
     font-size: 20px;
+     max-width: 820px; 
 }
 
 /* Main headline text ("Hi, I am Wilson Ngene") */
@@ -562,7 +563,7 @@ textarea:focus::placeholder {
    ========================================================================== */
 #about {
     padding-top: 100px;    /* Adds generous vertical space above the About section */
-    padding-bottom: 80px; /* Vertical space below the section */
+    padding-bottom: 40px; /* Vertical space below the section */
     padding-left: 10%;    /* Retains horizontal alignment */
     padding-right: 10%;
     color: #ababab;
@@ -645,7 +646,7 @@ textarea:focus::placeholder {
     margin: 8px 0 !important;
   }
 
-
+}
 /* The new polished  Ccontact details in the contact me container*/
 .contact-details a.highlight {
     color: #3208ee;
@@ -655,39 +656,107 @@ textarea:focus::placeholder {
 .contact-details a.highlight:hover { text-decoration: underline; }
 
 
-/* Added this to format the mobile view - Menus were displayed below the logo - Removed! made the menus like a list below the logo and centered 
-@media only screen and (max-width: 768px) {
-  nav {
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-  }
+/* ==========================================================================
+   SERVICES SECTION
+   ========================================================================== */
+/* ==========================================================================
+   SERVICES / CONSULTING
+   Where it goes: paste at the bottom of style.css.
+   Colours match the rest of your site:
+     #0ea5e9 = main blue accent, #00d2ff = bright blue for headings,
+     #000000 / #0b0b0b = black backgrounds, #e0e0e0 / #cccccc / #ababab = greys for text
+   ========================================================================== */
 
-  .logo {
-    width: 90px;
-    border-radius: 8px;
-  }
+/* The whole section: black background with space above and below (80px) */
+#services {
+    padding: 40px 0;
+    background: #000000;
+}
 
-  nav ul {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px 16px;
-  }
+/* Introduction line under the heading.
+   max-width stops the line getting too long to read on wide screens. */
+.services-intro {
+    max-width: 760px;
+    margin-bottom: 35px;   /* space between the intro and the cards */
+    font-size: 1rem;
+    line-height: 1.7;      /* space between lines of text */
+    color: #cccccc;
+}
 
-  nav ul li {
-    margin: 0;
-  }
+/* The grid that holds the cards.
+   "repeat(auto-fit, minmax(260px, 1fr))" means: fit as many columns as possible,
+   each at least 260px wide, all sharing the leftover space equally.
+   Result: four cards in a row on a wide screen, two by two on a tablet,
+   and one per row on a phone, with no extra code needed. */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;             /* space between the cards */
+    margin-bottom: 35px;   /* space between the cards and the button */
+}
 
-  .header-text h1 {
-    font-size: 2rem;
-    line-height: 1.2;
-  } 
-} */
+/* One card: dark box, thin grey border, thicker blue edge on top, rounded corners */
+.service-card {
+    background: #0b0b0b;
+    border: 1px solid #1f2937;
+    border-top: 3px solid #0ea5e9;
+    border-radius: 10px;
+    padding: 25px;         /* space between the card edge and its text */
+    transition: transform 0.3s ease, border-color 0.3s ease;   /* makes the hover effect smooth */
+}
 
+/* Hover effect: the card lifts up 4px and its border turns blue */
+.service-card:hover {
+    transform: translateY(-4px);
+    border-color: #0ea5e9;
+}
 
+/* Card title */
+.service-card h2 {
+    margin-bottom: 15px;
+    font-size: 1.15rem;
+    line-height: 1.3;
+    color: #00d2ff;
+}
 
+/* The three lines of text inside each card */
+.service-card p {
+    margin-bottom: 12px;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #e0e0e0;
+}
 
+/* The bold labels ("The need:", "What I do:", "Where I've done it:") are white so they stand out */
+.service-card p strong {
+    color: #ffffff;
+}
 
+/* The "need" line is a little greyer than the other two, so the eye goes to what you do */
+.service-card .service-need {
+    color: #ababab;
+}
 
+/* "Discuss a project" button: inline-block lets it sit on its own line below the cards
+   without stretching across the whole page. Its colours come from your existing .btn-primary. */
+.services-cta {
+    display: inline-block;
+}
+
+/* ==========================================================================
+   project text was squeezed against its buttons. Gave each section about 80px of padding top and bottom, and put the project in a card with a thin border.
+   ========================================================================== */
+
+#projects { padding: 40px 0; }
+.project-card { border: 1px solid #222; border-radius: 10px; padding: 25px; background: #0b0b0b; }
+.btn { font-family: inherit; font-size: 1rem; cursor: pointer; }
+
+/* ==========================================================================
+    Small text under each experience entry in the About section, to show dates or other details.
+   ========================================================================== */
+.tab-contents ul li small {
+    display: block;       /* puts the date on its own line */
+    color: #ababab;       /* quiet grey instead of bright blue */
+    font-size: 0.85rem;
+    font-weight: 400;
 }
